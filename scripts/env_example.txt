@@ -1,0 +1,5 @@
+# MongoDB connection string
+MONGODB_URL=mongodb://localhost:27017
+
+# Для удаленного подключения используйте формат:
+# MONGODB_URL=mongodb://username:password@host:port/database

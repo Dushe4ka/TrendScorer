@@ -1,0 +1,30 @@
+# Основные зависимости
+motor==3.3.2
+pymongo==4.6.0
+python-dotenv==1.0.0
+asyncio
+logging
+
+# NLP и обработка текста
+spacy==3.7.2
+pymorphy3==1.2.0
+keybert==0.8.2
+beautifulsoup4==4.12.2
+langdetect==1.0.9
+
+# Алгоритмы анализа трендов
+numpy==1.24.3
+scipy==1.11.1
+pandas==2.0.3
+
+# Производительность
+psutil==5.9.5
+concurrent-futures==3.1.1
+
+# Тестирование
+pytest==7.4.0
+pytest-asyncio==0.21.1
+
+# Документация
+mkdocs==1.5.2
+mkdocs-material==9.2.8

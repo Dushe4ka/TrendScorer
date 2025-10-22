@@ -1,0 +1,13 @@
+2025-10-21 07:45:21,575 - __main__ - INFO - Обработка одного батча новостей (размер: 50)
+2025-10-21 07:45:21,700 - database.word_counter - INFO - Успешное подключение к MongoDB для подсчета слов
+2025-10-21 07:45:21,706 - database.trend_data_provider - INFO - Успешное подключение к MongoDB для TrendDataProvider
+2025-10-21 07:45:21,706 - database.incremental_processor - INFO - Успешное подключение к MongoDB для IncrementalProcessor
+2025-10-21 07:45:21,713 - database.incremental_processor - INFO - Получено 50 новых новостей для обработки
+2025-10-21 07:45:21,716 - database.word_counter - INFO - Получено 50 новостей для подсчета слов
+2025-10-21 07:45:21,876 - database.word_counter - INFO - Обновлено 546 записей слов
+2025-10-21 07:45:21,879 - database.word_counter - INFO - Отмечено как подсчитанные 50 новостей
+2025-10-21 07:45:21,879 - database.word_counter - INFO - Статистика обработки батча: {'processed': 50, 'words_updated': 546, 'news_marked': 50}
+2025-10-21 07:45:21,880 - database.incremental_processor - INFO - Обработано новых новостей. Статистика: {'processed': 50, 'words_updated': 546, 'news_marked': 50}
+2025-10-21 07:45:21,882 - database.word_counter - INFO - Отключение от MongoDB
+2025-10-21 07:45:21,883 - database.trend_data_provider - INFO - Отключение от MongoDB
+2025-10-21 07:45:21,884 - database.incremental_processor - INFO - Отключение от MongoDB
