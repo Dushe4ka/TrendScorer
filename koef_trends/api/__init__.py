@@ -1,0 +1,3 @@
+"""
+FastAPI приложение для TrendScorer
+"""

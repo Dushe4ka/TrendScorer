@@ -5,6 +5,16 @@ python-dotenv==1.0.0
 asyncio
 logging
 
+# FastAPI и веб-сервер
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+
+# Celery и Redis
+celery==5.3.4
+redis==5.0.1
+kombu==5.3.4
+
 # NLP и обработка текста
 spacy==3.7.2
 pymorphy3==1.2.0

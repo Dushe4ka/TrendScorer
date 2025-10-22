@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # Redis для Celery
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # MongoDB
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+
+  # FastAPI приложение
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379/0
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    depends_on:
+      - redis
+      - mongodb
+    volumes:
+      - ./koef_trends:/app
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Celery Worker
+  celery-worker:
+    build: .
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - mongodb
+    volumes:
+      - ./koef_trends:/app
+    command: celery -A api.core.celery_app worker --loglevel=info --concurrency=4
+
+  # Celery Beat (планировщик)
+  celery-beat:
+    build: .
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+      - mongodb
+    volumes:
+      - ./koef_trends:/app
+    command: celery -A api.core.celery_app beat --loglevel=info
+
+  # Flower (мониторинг Celery)
+  flower:
+    build: .
+    ports:
+      - "5555:5555"
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    volumes:
+      - ./koef_trends:/app
+    command: celery -A api.core.celery_app flower --port=5555
+
+volumes:
+  redis_data:
+  mongodb_data:

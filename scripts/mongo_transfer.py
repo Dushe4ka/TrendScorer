@@ -149,7 +149,7 @@ async def main():
         
         # Получаем последние 100 новостей
         logger.info("Получение последних 100 новостей...")
-        documents = await transfer.get_latest_news(100)
+        documents = await transfer.get_latest_news(1000)
         
         if documents:
             # Переносим данные
